@@ -99,20 +99,20 @@ def log_state():
 
                 game_state[key] = sprite_info
 
-            entry = {
-                "timestamp": now.strftime("%H:%M:%S.%f")[:-3],
-                "elapsed_s": math.floor((now - _start_time).total_seconds()),
-                "frame": _frame_count,
-                "screen_size": screen_size,
-                **game_state,
-            }
+        entry = {
+            "timestamp": now.strftime("%H:%M:%S.%f")[:-3],
+            "elapsed_s": math.floor((now - _start_time).total_seconds()),
+            "frame": _frame_count,
+            "screen_size": screen_size,
+            **game_state,
+        }
 
-            # New log file on each run
-            mode = "w" if not _state_log_initialized else "a"
-            with open("game_state.jsonl", mode) as f:
-                f.write(json.dumps(entry) + "\n")
+        # New log file on each run
+        mode = "w" if not _state_log_initialized else "a"
+        with open("game_state.jsonl", mode) as f:
+            f.write(json.dumps(entry) + "\n")
 
-            _state_log_initialized = True
+        _state_log_initialized = True
 
 def log_event(event_type, **details):
     global _event_log_initialized
